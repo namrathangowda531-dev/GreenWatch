@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: greenwatch
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: pip install -r requirements.txt && cd frontend && npm install && npm run build
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: GREENWATCH_SECRET
+        generateValue: true
